@@ -1,0 +1,23 @@
+<h2>Welcome, {{ username }} 👋</h2>
+
+<form method="POST" action="/createnote">
+    <textarea name="content" required></textarea><br>
+    <button>Add Note</button>
+</form>
+
+<hr>
+
+<h3>Your Notes</h3>
+
+{% for note in notes %}
+    <div>
+        <p>{{ note.content }}</p>
+        <small>Added on: {{ note.created_at }}</small><br>
+
+        <a href="/editnote/{{ note.id }}">✏️ Edit</a>
+        <a href="/deletenote/{{ note.id }}">❌ Delete</a>
+    </div>
+    <hr>
+{% endfor %}
+
+<a href="/logout">Logout</a>

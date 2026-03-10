@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OTP Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/otpverify.css') }}">
+</head>
+<body>
+<div class="box">
+    <h2>Enter OTP</h2>
+    <form method="POST" action="/verify">
+        <input type="text" name="otp" placeholder="6 Digit OTP" required>
+        <button>Verify</button>
+    </form>
+</div>
+</body>
+</html>
